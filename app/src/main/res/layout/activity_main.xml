@@ -1,1 +1,43 @@
-FULL_ACTIVITY_MAIN_XML
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="@android:color/black">
+
+    <TextView
+        android:id="@+id/streak_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0"
+        android:textSize="96sp"
+        android:textStyle="bold"
+        android:textColor="#ffb43c" />
+
+    <TextView
+        android:id="@+id/streak_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="streak"
+        android:textSize="18sp"
+        android:textColor="#98929f"
+        android:layout_marginTop="8dp" />
+
+    <TextView
+        android:id="@+id/record_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Record: 0"
+        android:textSize="14sp"
+        android:textColor="#5c5768"
+        android:layout_marginTop="4dp" />
+
+    <Button
+        android:id="@+id/done_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Fatto oggi"
+        android:layout_marginTop="32dp" />
+</LinearLayout>
