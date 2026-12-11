@@ -1,7 +1,7 @@
 # Freebuff Streak - widget Android
 
-App Android minimale con un widget per la schermata Home.
-Il widget mostra la tua streak di Freebuff.
+App Android con widget per la schermata Home.
+Gestisce tre streak giornaliere: Freebuff, Palestra, Play Games.
 
 Il numero vive sul telefono (nessuna rete, nessun token, nessun account).
 
@@ -11,28 +11,35 @@ Il numero vive sul telefono (nessuna rete, nessun token, nessun account).
    https://github.com/Bmatteo2317/FreebuffStreakWidget/releases/tag/apk-latest
 2. Scarica il file `app-debug.apk` sul telefono.
 3. Apri il file scaricato.
-4. Se Android lo chiede, abilita "Installa da origini sconosciute" per il browser o il gestore file usato.
+4. Se Android lo chiede, abilita "Installa da origini sconosciute".
 5. Installa l'app.
 
-## Come usare il widget
+## Come usare
 
-1. Apri l'app "Freebuff Streak" una volta.
-2. Tocca "Fatto oggi" per registrare il primo giorno.
-3. Tieni premuto su uno spazio vuoto della schermata Home.
-4. Tocca "Widget" (o "Widget e scorciatoie").
-5. Cerca "Freebuff Streak" e trascinalo sulla schermata Home.
-6. Tocca il widget per aprire l'app.
+1. Apri l'app.
+2. Per ogni streak tocca "Fatto oggi".
+3. Tieni premuto sulla schermata Home → Widget → scegli uno dei widget:
+   - Freebuff Streak
+   - Palestra Streak
+   - Play Games Streak
+   - Tutte le streak
+4. Trascina il widget sulla schermata Home.
+5. Tocca il widget per aprire l'app.
+
+## Promemoria
+
+Ogni streak ha un interruttore "Promemoria" e un orario.
+Se quel giorno non è segnato, il telefono manda una notifica locale.
+Il permesso delle notifiche viene chiesto solo quando accendi il primo interruttore.
 
 ## Come funziona la streak
 
 - Tocca "Fatto oggi" una volta al giorno.
-- Se ieri era fatto, la streak aumenta di 1.
-- Se oggi è già fatto, il pulsante non cambia il numero.
-- Se passa più di un giorno, la streak torna a 0.
-- Il widget mostra il numero se l'ultimo giorno è oggi o ieri (con la scritta "fai oggi").
-- Altrimenti mostra 0.
-- Il record si aggiorna da solo.
-- WorkManager aggiorna il widget ogni 15 minuti.
+- Se ieri era fatto, la streak sale di 1.
+- Se passa più di un giorno, la streak torna a 0 ("streak persa, riparti oggi").
+- Il widget mostra il numero se l'ultimo giorno è oggi o ieri (con "fai oggi"), altrimenti 0.
+- Puoi cambiare il nome di una streak con "Modifica".
+- WorkManager aggiorna i widget ogni 15 minuti.
 
 ## Limiti
 
