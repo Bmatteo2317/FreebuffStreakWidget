@@ -1,43 +1,314 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:padding="24dp"
     android:background="@android:color/black">
 
-    <TextView
-        android:id="@+id/streak_number"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="0"
-        android:textSize="96sp"
-        android:textStyle="bold"
-        android:textColor="#ffb43c" />
+        android:orientation="vertical"
+        android:padding="16dp">
 
-    <TextView
-        android:id="@+id/streak_status"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="streak"
-        android:textSize="18sp"
-        android:textColor="#98929f"
-        android:layout_marginTop="8dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Le mie streak"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#ffffff"
+            android:layout_marginBottom="12dp" />
 
-    <TextView
-        android:id="@+id/record_text"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Record: 0"
-        android:textSize="14sp"
-        android:textColor="#5c5768"
-        android:layout_marginTop="4dp" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1a1820"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
 
-    <Button
-        android:id="@+id/done_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Fatto oggi"
-        android:layout_marginTop="32dp" />
-</LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/fb_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Freebuff"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#ffb43c" />
+                <Button
+                    android:id="@+id/fb_edit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Modifica"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/fb_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="64sp"
+                android:textStyle="bold"
+                android:textColor="#ffb43c"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/fb_record"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Record: 0"
+                android:textSize="14sp"
+                android:textColor="#98929f" />
+
+            <TextView
+                android:id="@+id/fb_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="14sp"
+                android:textColor="#ff6b6b"
+                android:layout_marginTop="4dp" />
+
+            <Button
+                android:id="@+id/fb_done"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fatto oggi"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Promemoria"
+                    android:textColor="#ffffff" />
+                <Switch
+                    android:id="@+id/fb_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/fb_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Orario: 20:00"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1a1820"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/pa_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Palestra"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#4caf50" />
+                <Button
+                    android:id="@+id/pa_edit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Modifica"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/pa_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="64sp"
+                android:textStyle="bold"
+                android:textColor="#4caf50"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/pa_record"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Record: 0"
+                android:textSize="14sp"
+                android:textColor="#98929f" />
+
+            <TextView
+                android:id="@+id/pa_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="14sp"
+                android:textColor="#ff6b6b"
+                android:layout_marginTop="4dp" />
+
+            <Button
+                android:id="@+id/pa_done"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fatto oggi"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Promemoria"
+                    android:textColor="#ffffff" />
+                <Switch
+                    android:id="@+id/pa_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/pa_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Orario: 20:00"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1a1820"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/pg_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Play Games"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#2196f3" />
+                <Button
+                    android:id="@+id/pg_edit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Modifica"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/pg_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="64sp"
+                android:textStyle="bold"
+                android:textColor="#2196f3"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/pg_record"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Record: 0"
+                android:textSize="14sp"
+                android:textColor="#98929f" />
+
+            <TextView
+                android:id="@+id/pg_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="14sp"
+                android:textColor="#ff6b6b"
+                android:layout_marginTop="4dp" />
+
+            <Button
+                android:id="@+id/pg_done"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fatto oggi"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Promemoria"
+                    android:textColor="#ffffff" />
+                <Switch
+                    android:id="@+id/pg_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/pg_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Orario: 20:00"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:background="#1a1820"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/total_days"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Giorni fatti in tutto: 0"
+                android:textColor="#ffffff" />
+
+            <TextView
+                android:id="@+id/best_streak"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Streak migliore: 0"
+                android:textColor="#ffffff" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
