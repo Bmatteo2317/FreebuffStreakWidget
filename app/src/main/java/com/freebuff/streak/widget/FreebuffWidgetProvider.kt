@@ -8,7 +8,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import java.util.concurrent.TimeUnit
 
-class FreebuffWidgetProvider : AppWidgetProvider() {
+open class FreebuffWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         for (id in appWidgetIds) WidgetUpdater.updateSingle(context, "freebuff", appWidgetManager, id)
         scheduleWork(context)
