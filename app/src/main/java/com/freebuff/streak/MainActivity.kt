@@ -1,26 +1,138 @@
 package com.freebuff.streak
 
+import android.Manifest
+import android.app.TimePickerDialog
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.widget.Button
+import android.widget.Switch
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import com.freebuff.streak.widget.WidgetUpdater
 
 class MainActivity : AppCompatActivity() {
+
+    private val ids = listOf("freebuff", "palestra", "playgames")
+    private val prefixes = mapOf("freebuff" to "fb", "palestra" to "pa", "playgames" to "pg")
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
-        render()
-        findViewById<Button>(R.id.done_button).setOnClickListener {
-            StreakStore.markDone(this)
-            render()
-            WidgetUpdater.updateAll(this)
+        for (id in ids) StreakStore.initName(this, id)
+        renderAll()
+        wireButtons()
+        wireReminders()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        renderAll()
+    }
+
+    private fun renderAll() {
+        for (id in ids) renderCard(id)
+        findViewById<TextView>(R.id.total_days).text = "Giorni fatti in tutto: ${StreakStore.totalDaysAll(this)}"
+        findViewById<TextView>(R.id.best_streak).text = "Streak migliore: ${StreakStore.bestStreak(this)}"
+    }
+
+    private fun renderCard(id: String) {
+        val p = prefixes[id]!!
+        findViewById<TextView>(resources.getIdentifier("${p}_name", "id", packageName)).text = StreakStore.getName(this, id)
+        findViewById<TextView>(resources.getIdentifier("${p}_number", "id", packageName)).text = StreakStore.displayStreak(this, id).toString()
+        findViewById<TextView>(resources.getIdentifier("${p}_record", "id", packageName)).text = "Record: ${StreakStore.record(this, id)}"
+        val status = StreakStore.statusText(this, id)
+        val statusView = findViewById<TextView>(resources.getIdentifier("${p}_status", "id", packageName))
+        statusView.text = status
+        statusView.visibility = if (status.isEmpty()) android.view.View.GONE else android.view.View.VISIBLE
+    }
+
+    private fun wireButtons() {
+        for (id in ids) {
+            val p = prefixes[id]!!
+            val doneBtn = findViewById<Button>(resources.getIdentifier("${p}_done", "id", packageName))
+            doneBtn.setOnClickListener {
+                StreakStore.markDone(this, id)
+                renderAll()
+                WidgetUpdater.updateAllFor(this, id)
+                WidgetUpdater.updateAllCombined(this)
+            }
+            val editBtn = findViewById<Button>(resources.getIdentifier("${p}_edit", "id", packageName))
+            editBtn.setOnClickListener { showEditNameDialog(id) }
+            val timeBtn = findViewById<Button>(resources.getIdentifier("${p}_time", "id", packageName))
+            timeBtn.setOnClickListener { showTimePicker(id, timeBtn) }
+            updateTimeLabel(id, timeBtn)
         }
     }
 
-    private fun render() {
-        findViewById<TextView>(R.id.streak_number).text = StreakStore.displayStreak(this).toString()
-        findViewById<TextView>(R.id.streak_status).text = StreakStore.statusText(this).ifEmpty { "streak" }
-        findViewById<TextView>(R.id.record_text).text = "Record: ${StreakStore.record(this)}"
+    private fun wireReminders() {
+        for (id in ids) {
+            val p = prefixes[id]!!
+            val sw = findViewById<Switch>(resources.getIdentifier("${p}_switch", "id", packageName))
+            sw.isChecked = StreakStore.reminderEnabled(this, id)
+            sw.setOnCheckedChangeListener { _, checked ->
+                if (checked && !ensureNotificationPermission()) {
+                    sw.isChecked = false
+                    return@setOnCheckedChangeListener
+                }
+                StreakStore.setReminderEnabled(this, id, checked)
+                if (checked) ReminderScheduler.schedule(this, id) else ReminderScheduler.cancel(this, id)
+            }
+        }
+    }
+
+    private fun showEditNameDialog(id: String) {
+        val input = android.widget.EditText(this)
+        input.setText(StreakStore.getName(this, id))
+        AlertDialog.Builder(this)
+            .setTitle("Cambia nome")
+            .setView(input)
+            .setPositiveButton("Salva") { _, _ ->
+                StreakStore.setName(this, id, input.text.toString())
+                renderAll()
+                WidgetUpdater.updateAllFor(this, id)
+                WidgetUpdater.updateAllCombined(this)
+            }
+            .setNegativeButton("Annulla", null)
+            .show()
+    }
+
+    private fun showTimePicker(id: String, btn: Button) {
+        val h = StreakStore.reminderHour(this, id)
+        val m = StreakStore.reminderMinute(this, id)
+        TimePickerDialog(this, { _, hour, minute ->
+            StreakStore.setReminderTime(this, id, hour, minute)
+            updateTimeLabel(id, btn)
+            if (StreakStore.reminderEnabled(this, id)) ReminderScheduler.schedule(this, id)
+        }, h, m, true).show()
+    }
+
+    private fun updateTimeLabel(id: String, btn: Button) {
+        val h = StreakStore.reminderHour(this, id)
+        val m = StreakStore.reminderMinute(this, id)
+        btn.text = String.format("Orario: %02d:%02d", h, m)
+    }
+
+    private fun ensureNotificationPermission(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) {
+            return true
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Permesso notifiche")
+            .setMessage("Serve per inviare i promemoria giornalieri delle streak.")
+            .setPositiveButton("Continua") { _, _ ->
+                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1001)
+            }
+            .setNegativeButton("Annulla", null)
+            .show()
+        return false
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
     }
 }
