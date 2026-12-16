@@ -84,7 +84,7 @@ class MainActivity : AppCompatActivity() {
             val (soft, accent) = accents[id]!!
             if (selected) {
                 val bg = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(soft, accent))
-                bg.cornerRadius = dp(14f)
+                bg.cornerRadius = dp(14f).toFloat()
                 tv.background = bg
                 tv.setTextColor(if (id == "freebuff") 0xFF1C0E02.toInt() else 0xFFFFFFFF.toInt())
             } else {
