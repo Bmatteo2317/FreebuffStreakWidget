@@ -1,7 +1,7 @@
 # Freebuff Streak - widget Android
 
 App Android con widget per la schermata Home.
-Gestisce tre streak giornaliere: Freebuff, Palestra, Play Games.
+Gestisce quattro streak giornaliere: Freebuff, Palestra, Play Games, Push.
 
 Il numero vive sul telefono (nessuna rete, nessun token, nessun account).
 
@@ -22,9 +22,21 @@ Il numero vive sul telefono (nessuna rete, nessun token, nessun account).
    - Freebuff Streak
    - Palestra Streak
    - Play Games Streak
-   - Tutte le streak
+   - Push Streak
+   - Tutte le streak (Freebuff, Palestra, Play Games, Push in una riga)
 4. Trascina il widget sulla schermata Home.
 5. Tocca il widget per aprire l'app.
+
+## Icona dell'app
+
+L'icona cambia in base alla giornata:
+
+- Icona normale (fiamma arancione su fondo scuro): oggi non hai ancora segnato nessuna streak.
+- Icona "fatta" (spunta bianca su cerchio verde): oggi hai segnato almeno una streak.
+
+Quando segni "Fatto oggi", l'icona diventa quella "fatta".
+Il giorno dopo torna normale se non segni nessuna streak.
+Il cambio icona passa dal launcher del telefono: può servire qualche secondo.
 
 ## Promemoria
 
