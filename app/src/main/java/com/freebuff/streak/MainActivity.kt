@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         renderAll()
         refreshFreebuff()
+        refreshPushup()
     }
 
     private fun renderAll() {
@@ -63,6 +64,29 @@ class MainActivity : AppCompatActivity() {
             val doneBtn = findViewById<Button>(R.id.fb_done)
             val token = StreakStore.freebuffToken(this)
             doneBtn.text = if (token.isEmpty()) "Collega Freebuff" else "Aggiorna"
+        }
+        if (id == "push") {
+            renderPushupAccount()
+            findViewById<Button>(R.id.pu_done).text = "Aggiorna"
+        }
+    }
+
+    private fun renderPushupAccount() {
+        val tv = findViewById<TextView>(R.id.pu_account)
+        val at = StreakStore.pushupLastSync(this)
+        val err = StreakStore.pushupError(this)
+        val count = StreakStore.pushupDayCount(this)
+        tv.text = when {
+            at > 0 -> {
+                val whenText = SimpleDateFormat("HH:mm", Locale.ITALIAN).format(Date(at))
+                when {
+                    err.isNotEmpty() -> "Collegato a Push-up. Ultimo aggiornamento riuscito: $whenText. Ora: $err."
+                    count == 0 -> "Nessun allenamento online. Apri l'app Push-up, aspetta la sincronizzazione e tocca \"Aggiorna\"."
+                    else -> "Collegato a Push-up. Ultimo aggiornamento: $whenText."
+                }
+            }
+            err.isNotEmpty() -> "Non riesco a leggere Push-up: $err. Tocca \"Aggiorna\"."
+            else -> "Tocca \"Aggiorna\" per leggere la streak dall'app Push-up."
         }
     }
 
@@ -93,6 +117,8 @@ class MainActivity : AppCompatActivity() {
                     } else {
                         refreshFreebuff()
                     }
+                } else if (id == "push") {
+                    refreshPushup()
                 } else {
                     StreakStore.markDone(this, id)
                     AppIconManager.update(this)
@@ -149,6 +175,17 @@ class MainActivity : AppCompatActivity() {
         renderAll()
         WidgetUpdater.updateAllFor(this, "freebuff")
         WidgetUpdater.updateAllCombined(this)
+    }
+
+    private fun refreshPushup() {
+        PushupSync.syncAsync(applicationContext) {
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                renderAll()
+                WidgetUpdater.updateAllFor(this, "push")
+                WidgetUpdater.updateAllCombined(this)
+            }
+        }
     }
 
     private fun wireReminders() {
