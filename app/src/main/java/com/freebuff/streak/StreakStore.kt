@@ -197,4 +197,52 @@ object StreakStore {
         if (lastDone.isNotEmpty()) edit.putString("freebuff_last_done", lastDone) else edit.remove("freebuff_last_done")
         edit.apply()
     }
+
+    fun pushupLastSync(ctx: Context): Long = prefs(ctx).getLong("pu_last_sync", 0L)
+
+    fun pushupError(ctx: Context): String = prefs(ctx).getString("pu_error", "") ?: ""
+
+    fun pushupDayCount(ctx: Context): Int = prefs(ctx).getInt("pu_days", 0)
+
+    fun setPushupError(ctx: Context, message: String) {
+        prefs(ctx).edit().putString("pu_error", message).apply()
+    }
+
+    fun applyPushupSync(ctx: Context, days: List<String>) {
+        val p = prefs(ctx)
+        val today = LocalDate.now()
+        val valid = days
+            .filter { it.matches(Regex("""\d{4}-\d{2}-\d{2}""")) && it >= "2020-01-01" }
+            .filter { runCatching { LocalDate.parse(it) }.isSuccess }
+            .toSortedSet()
+        var cur = today
+        if (!valid.contains(cur.toString())) cur = cur.minusDays(1)
+        var streak = 0
+        while (valid.contains(cur.toString())) {
+            streak++
+            cur = cur.minusDays(1)
+        }
+        var best = 0
+        var run = 0
+        var prev: LocalDate? = null
+        for (s in valid) {
+            val d = LocalDate.parse(s)
+            run = if (prev != null && prev!!.plusDays(1) == d) run + 1 else 1
+            best = maxOf(best, run)
+            prev = d
+        }
+        val todayKey = today.toString()
+        val lastDone = valid.lastOrNull { it <= todayKey } ?: ""
+        val total = valid.count { it <= todayKey }
+        val edit = p.edit()
+            .putInt("push_streak", streak)
+            .putInt("push_record", maxOf(p.getInt("push_record", 0), best))
+            .putInt("push_total", maxOf(p.getInt("push_total", 0), total))
+            .putInt("pu_days", total)
+            .putLong("pu_last_sync", System.currentTimeMillis())
+        if (todayKey in valid) edit.putString("push_last_done", todayKey)
+        else if (lastDone.isNotEmpty()) edit.putString("push_last_done", lastDone)
+        else edit.remove("push_last_done")
+        edit.apply()
+    }
 }
