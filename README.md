@@ -3,7 +3,24 @@
 App Android con widget per la schermata Home.
 Gestisce quattro streak giornaliere: Freebuff, Palestra, Play Games, Push.
 
-Il numero vive sul telefono (nessuna rete, nessun token, nessun account).
+La streak Freebuff viene letta da sola dal tuo account Freebuff (come faceva l'app web).
+Palestra, Play Games e Push si segnano a mano con "Fatto oggi".
+I dati restano sul telefono.
+
+## Collegare Freebuff (una volta sola)
+
+1. Apri l'app e tocca "Collega Freebuff" nella card Freebuff.
+2. Si apre il browser sulla pagina di accesso di Freebuff. Conferma l'accesso.
+3. Torna nell'app: la streak compare da sola.
+
+Da quel momento la streak Freebuff si aggiorna da sola:
+- all'apertura dell'app;
+- ogni 15 minuti in background;
+- quando tocchi "Aggiorna" nella card Freebuff.
+
+L'app parla solo con `freebuff.com` (accesso) e `www.codebuff.com` (dati streak).
+Il token di accesso resta sul telefono. Non serve inserire numeri a mano.
+Se l'accesso scade, la card mostra "Collega Freebuff" e basta rifare il collegamento.
 
 ## Come ottenere l'APK
 
@@ -17,15 +34,16 @@ Il numero vive sul telefono (nessuna rete, nessun token, nessun account).
 ## Come usare
 
 1. Apri l'app.
-2. Per ogni streak tocca "Fatto oggi".
-3. Tieni premuto sulla schermata Home → Widget → scegli uno dei widget:
+2. Collega Freebuff (una volta sola, vedi sopra).
+3. Per Palestra, Play Games e Push tocca "Fatto oggi".
+4. Tieni premuto sulla schermata Home → Widget → scegli uno dei widget:
    - Freebuff Streak
    - Palestra Streak
    - Play Games Streak
    - Push Streak
    - Tutte le streak (Freebuff, Palestra, Play Games, Push in una riga)
-4. Trascina il widget sulla schermata Home.
-5. Tocca il widget per aprire l'app.
+5. Trascina il widget sulla schermata Home.
+6. Tocca il widget per aprire l'app.
 
 ## Icona dell'app
 
@@ -55,5 +73,7 @@ Il permesso delle notifiche viene chiesto solo quando accendi il primo interrutt
 
 ## Limiti
 
-- Android aggiorna i widget al massimo ogni 15 minuti.
+- Android aggiorna i widget e la streak Freebuff al massimo ogni 15 minuti.
+- Palestra, Play Games e Push non hanno un servizio esterno: restano manuali.
+- Senza internet la streak Freebuff mostra l'ultimo dato letto.
 - L'app non è su Google Play: va installata dall'APK.

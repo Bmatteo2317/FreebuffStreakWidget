@@ -50,6 +50,15 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/fb_account"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="12sp"
+                android:textColor="#98929f"
+                android:layout_marginTop="4dp" />
+
+            <TextView
                 android:id="@+id/fb_number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -80,7 +89,7 @@
                 android:id="@+id/fb_done"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Fatto oggi"
+                android:text="Aggiorna"
                 android:layout_marginTop="8dp" />
 
             <LinearLayout
