@@ -6,16 +6,18 @@ import java.time.LocalDate
 object StreakStore {
     private const val PREFS = "streak"
 
-    val STREAKS = listOf("freebuff", "palestra", "playgames")
+    val STREAKS = listOf("freebuff", "palestra", "playgames", "push")
     val DEFAULT_NAMES = mapOf(
         "freebuff" to "Freebuff",
         "palestra" to "Palestra",
-        "playgames" to "Play Games"
+        "playgames" to "Play Games",
+        "push" to "Push"
     )
     val COLORS = mapOf(
         "freebuff" to 0xFFffb43c.toInt(),
         "palestra" to 0xFF4caf50.toInt(),
-        "playgames" to 0xFF2196f3.toInt()
+        "playgames" to 0xFF2196f3.toInt(),
+        "push" to 0xFFab47bc.toInt()
     )
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -88,6 +90,12 @@ object StreakStore {
     fun totalDaysAll(ctx: Context): Int = STREAKS.sumOf { totalDays(ctx, it) }
 
     fun bestStreak(ctx: Context): Int = STREAKS.maxOf { record(ctx, it) }
+
+    fun anyDoneToday(ctx: Context): Boolean {
+        val today = todayKey()
+        val p = prefs(ctx)
+        return STREAKS.any { (p.getString("${it}_last_done", "") ?: "") == today }
+    }
 
     fun reminderEnabled(ctx: Context, id: String): Boolean =
         prefs(ctx).getBoolean("${id}_reminder", false)

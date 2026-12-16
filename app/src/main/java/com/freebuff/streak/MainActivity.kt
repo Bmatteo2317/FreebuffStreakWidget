@@ -16,13 +16,14 @@ import com.freebuff.streak.widget.WidgetUpdater
 
 class MainActivity : AppCompatActivity() {
 
-    private val ids = listOf("freebuff", "palestra", "playgames")
-    private val prefixes = mapOf("freebuff" to "fb", "palestra" to "pa", "playgames" to "pg")
+    private val ids = listOf("freebuff", "palestra", "playgames", "push")
+    private val prefixes = mapOf("freebuff" to "fb", "palestra" to "pa", "playgames" to "pg", "push" to "pu")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         for (id in ids) StreakStore.initName(this, id)
+        AppIconManager.update(this)
         renderAll()
         wireButtons()
         wireReminders()
@@ -56,6 +57,7 @@ class MainActivity : AppCompatActivity() {
             val doneBtn = findViewById<Button>(resources.getIdentifier("${p}_done", "id", packageName))
             doneBtn.setOnClickListener {
                 StreakStore.markDone(this, id)
+                AppIconManager.update(this)
                 renderAll()
                 WidgetUpdater.updateAllFor(this, id)
                 WidgetUpdater.updateAllCombined(this)

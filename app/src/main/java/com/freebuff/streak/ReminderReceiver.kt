@@ -14,6 +14,7 @@ class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
             ReminderScheduler.scheduleAll(context)
+            AppIconManager.update(context)
             return
         }
         val id = intent.getStringExtra("streak_id") ?: return
