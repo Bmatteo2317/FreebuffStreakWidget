@@ -2,17 +2,24 @@ package com.freebuff.streak
 
 import android.Manifest
 import android.app.TimePickerDialog
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.widget.Button
 import android.widget.Switch
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.freebuff.streak.widget.FreebuffWidgetProvider
 import com.freebuff.streak.widget.WidgetUpdater
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -23,6 +30,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         for (id in ids) StreakStore.initName(this, id)
+        FreebuffWidgetProvider.scheduleWork(this)
         AppIconManager.update(this)
         renderAll()
         wireButtons()
@@ -32,6 +40,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         renderAll()
+        refreshFreebuff()
     }
 
     private fun renderAll() {
@@ -49,6 +58,28 @@ class MainActivity : AppCompatActivity() {
         val statusView = findViewById<TextView>(resources.getIdentifier("${p}_status", "id", packageName))
         statusView.text = status
         statusView.visibility = if (status.isEmpty()) android.view.View.GONE else android.view.View.VISIBLE
+        if (id == "freebuff") {
+            renderFreebuffAccount()
+            val doneBtn = findViewById<Button>(R.id.fb_done)
+            val token = StreakStore.freebuffToken(this)
+            doneBtn.text = if (token.isEmpty()) "Collega Freebuff" else "Aggiorna"
+        }
+    }
+
+    private fun renderFreebuffAccount() {
+        val tv = findViewById<TextView>(R.id.fb_account)
+        val token = StreakStore.freebuffToken(this)
+        val at = StreakStore.freebuffLastSync(this)
+        val err = StreakStore.freebuffError(this)
+        tv.text = when {
+            token.isNotEmpty() -> {
+                val whenText = if (at > 0) SimpleDateFormat("HH:mm", Locale.ITALIAN).format(Date(at)) else "--:--"
+                if (err.isNotEmpty()) "Collegato. Ultimo aggiornamento riuscito: $whenText. Ora: $err."
+                else "Collegato. Ultimo aggiornamento: $whenText."
+            }
+            StreakStore.freebuffPending(this) -> "Accesso in attesa. Conferma nel browser e torna qui."
+            else -> "Non collegato. Tocca \"Collega Freebuff\" per leggere la streak dal tuo account."
+        }
     }
 
     private fun wireButtons() {
@@ -56,11 +87,19 @@ class MainActivity : AppCompatActivity() {
             val p = prefixes[id]!!
             val doneBtn = findViewById<Button>(resources.getIdentifier("${p}_done", "id", packageName))
             doneBtn.setOnClickListener {
-                StreakStore.markDone(this, id)
-                AppIconManager.update(this)
-                renderAll()
-                WidgetUpdater.updateAllFor(this, id)
-                WidgetUpdater.updateAllCombined(this)
+                if (id == "freebuff") {
+                    if (StreakStore.freebuffToken(this).isEmpty() && !StreakStore.freebuffPending(this)) {
+                        connectFreebuff()
+                    } else {
+                        refreshFreebuff()
+                    }
+                } else {
+                    StreakStore.markDone(this, id)
+                    AppIconManager.update(this)
+                    renderAll()
+                    WidgetUpdater.updateAllFor(this, id)
+                    WidgetUpdater.updateAllCombined(this)
+                }
             }
             val editBtn = findViewById<Button>(resources.getIdentifier("${p}_edit", "id", packageName))
             editBtn.setOnClickListener { showEditNameDialog(id) }
@@ -68,6 +107,48 @@ class MainActivity : AppCompatActivity() {
             timeBtn.setOnClickListener { showTimePicker(id, timeBtn) }
             updateTimeLabel(id, timeBtn)
         }
+    }
+
+    private fun refreshFreebuff() {
+        FreebuffSync.syncAsync(applicationContext) {
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                onFreebuffUpdated()
+            }
+        }
+    }
+
+    private fun connectFreebuff() {
+        findViewById<TextView>(R.id.fb_account).text = "Apro il browser per l'accesso a Freebuff..."
+        Thread {
+            val url = FreebuffSync.startLogin(applicationContext)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                if (url != null) {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    } catch (_: Exception) {
+                        Toast.makeText(this, "Apri questo link nel browser: $url", Toast.LENGTH_LONG).show()
+                    }
+                } else {
+                    Toast.makeText(this, "Non riesco a contattare Freebuff. Controlla la connessione.", Toast.LENGTH_LONG).show()
+                }
+                renderFreebuffAccount()
+            }
+            if (url != null) {
+                FreebuffSync.pollUntilToken(applicationContext)
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    onFreebuffUpdated()
+                }
+            }
+        }.start()
+    }
+
+    private fun onFreebuffUpdated() {
+        renderAll()
+        WidgetUpdater.updateAllFor(this, "freebuff")
+        WidgetUpdater.updateAllCombined(this)
     }
 
     private fun wireReminders() {
