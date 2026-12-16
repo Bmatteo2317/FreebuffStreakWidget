@@ -44,55 +44,9 @@
             android:text="0"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:textColor="#4caf50" />
-        <TextView
-            android:id="@+id/all_label_1"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Palestra"
-            android:textSize="10sp"
-            android:textColor="#98929f" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
-        <TextView
-            android:id="@+id/all_num_2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="#2196f3" />
-        <TextView
-            android:id="@+id/all_label_2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Play Games"
-            android:textSize="10sp"
-            android:textColor="#98929f" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:orientation="vertical"
-        android:gravity="center">
-        <TextView
-            android:id="@+id/all_num_3"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0"
-            android:textSize="24sp"
-            android:textStyle="bold"
             android:textColor="#ab47bc" />
         <TextView
-            android:id="@+id/all_label_3"
+            android:id="@+id/all_label_1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Push"
