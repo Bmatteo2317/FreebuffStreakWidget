@@ -1,243 +1,461 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/black">
+    android:background="#08080D">
 
-    <LinearLayout
+    <View
+        android:layout_width="420dp"
+        android:layout_height="320dp"
+        android:layout_gravity="top|center_horizontal"
+        android:background="@drawable/glow_orange" />
+
+    <View
+        android:layout_width="420dp"
+        android:layout_height="300dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="@drawable/glow_purple" />
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Le mie streak"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:textColor="#ffffff"
-            android:layout_marginBottom="12dp" />
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="#1a1820"
-            android:padding="16dp"
-            android:layout_marginBottom="12dp">
+            android:paddingStart="22dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="22dp"
+            android:paddingBottom="28dp">
 
             <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_flame"
+                    android:contentDescription="@null" />
+
                 <TextView
-                    android:id="@+id/fb_name"
-                    android:layout_width="0dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="FREEBUFF STREAK"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.14"
+                    android:textColor="#98929F" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal"
+                android:padding="4dp"
+                android:background="@drawable/tab_group">
+
+                <TextView
+                    android:id="@+id/tab_freebuff"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
+                    android:gravity="center"
                     android:text="Freebuff"
-                    android:textSize="18sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
-                    android:textColor="#ffb43c" />
-                <Button
-                    android:id="@+id/fb_edit"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Modifica"
-                    android:textSize="12sp" />
-            </LinearLayout>
+                    android:textColor="#98929F" />
 
-            <TextView
-                android:id="@+id/fb_account"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="12sp"
-                android:textColor="#98929f"
-                android:layout_marginTop="4dp" />
-
-            <TextView
-                android:id="@+id/fb_number"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textSize="64sp"
-                android:textStyle="bold"
-                android:textColor="#ffb43c"
-                android:layout_marginTop="4dp" />
-
-            <TextView
-                android:id="@+id/fb_record"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Record: 0"
-                android:textSize="14sp"
-                android:textColor="#98929f" />
-
-            <TextView
-                android:id="@+id/fb_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="14sp"
-                android:textColor="#ff6b6b"
-                android:layout_marginTop="4dp" />
-
-            <Button
-                android:id="@+id/fb_done"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Aggiorna"
-                android:layout_marginTop="8dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginTop="8dp">
                 <TextView
+                    android:id="@+id/tab_push"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:text="Promemoria"
-                    android:textColor="#ffffff" />
-                <Switch
-                    android:id="@+id/fb_switch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
-            </LinearLayout>
-            <Button
-                android:id="@+id/fb_time"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Orario: 20:00"
-                android:layout_marginTop="4dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="#1a1820"
-            android:padding="16dp"
-            android:layout_marginBottom="12dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-                <TextView
-                    android:id="@+id/pu_name"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
+                    android:gravity="center"
                     android:text="Push"
-                    android:textSize="18sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
-                    android:textColor="#ab47bc" />
-                <Button
-                    android:id="@+id/pu_edit"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Modifica"
-                    android:textSize="12sp" />
+                    android:textColor="#98929F" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/pu_account"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="12sp"
-                android:textColor="#98929f"
-                android:layout_marginTop="4dp" />
-
-            <TextView
-                android:id="@+id/pu_number"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="0"
-                android:textSize="64sp"
-                android:textStyle="bold"
-                android:textColor="#ab47bc"
-                android:layout_marginTop="4dp" />
-
-            <TextView
-                android:id="@+id/pu_record"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Record: 0"
-                android:textSize="14sp"
-                android:textColor="#98929f" />
-
-            <TextView
-                android:id="@+id/pu_status"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textSize="14sp"
-                android:textColor="#ff6b6b"
-                android:layout_marginTop="4dp" />
-
-            <Button
-                android:id="@+id/pu_done"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Fatto oggi"
-                android:layout_marginTop="8dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginTop="8dp">
+                android:layout_marginTop="22dp"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
                 <TextView
+                    android:id="@+id/hero_number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0"
+                    android:textSize="112sp"
+                    android:textStyle="bold"
+                    android:includeFontPadding="false"
+                    android:textColor="#FFB43C" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="GIORNI DI STREAK"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.2"
+                    android:textColor="#98929F" />
+
+                <TextView
+                    android:id="@+id/hero_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text=""
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFB43C" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+                        <View
+                            android:id="@+id/dot_0"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/day_dot_off" />
+                        <TextView
+                            android:id="@+id/day_0"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="L"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08"
+                            android:textColor="#6D6878" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+                        <View
+                            android:id="@+id/dot_1"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/day_dot_off" />
+                        <TextView
+                            android:id="@+id/day_1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="M"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08"
+                            android:textColor="#6D6878" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+                        <View
+                            android:id="@+id/dot_2"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/day_dot_off" />
+                        <TextView
+                            android:id="@+id/day_2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="M"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08"
+                            android:textColor="#6D6878" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+                        <View
+                            android:id="@+id/dot_3"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/day_dot_off" />
+                        <TextView
+                            android:id="@+id/day_3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="G"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08"
+                            android:textColor="#6D6878" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+                        <View
+                            android:id="@+id/dot_4"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/day_dot_off" />
+                        <TextView
+                            android:id="@+id/day_4"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="V"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08"
+                            android:textColor="#6D6878" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+                        <View
+                            android:id="@+id/dot_5"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/day_dot_off" />
+                        <TextView
+                            android:id="@+id/day_5"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="S"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08"
+                            android:textColor="#6D6878" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:gravity="center_horizontal">
+                        <View
+                            android:id="@+id/dot_6"
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/day_dot_off" />
+                        <TextView
+                            android:id="@+id/day_6"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="D"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.08"
+                            android:textColor="#6D6878" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Promemoria"
-                    android:textColor="#ffffff" />
-                <Switch
-                    android:id="@+id/pu_switch"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="RECORD"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.12"
+                        android:textColor="#98929F" />
+                    <TextView
+                        android:id="@+id/stat_record"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="0 giorni"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#F6F2EE" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="10dp"
+                    android:layout_height="1dp" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:background="@drawable/card_bg"
+                    android:padding="12dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="PROSSIMO OBIETTIVO"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:letterSpacing="0.12"
+                        android:textColor="#98929F" />
+                    <TextView
+                        android:id="@+id/stat_goal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:text="7 giorni"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="#F6F2EE" />
+                </LinearLayout>
             </LinearLayout>
-            <Button
-                android:id="@+id/pu_time"
+
+            <TextView
+                android:id="@+id/cta_main"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="20dp"
+                android:gravity="center"
+                android:background="@drawable/btn_primary"
+                android:text="Aggiorna"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#1C0E02" />
+
+            <TextView
+                android:id="@+id/account_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Orario: 20:00"
-                android:layout_marginTop="4dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:background="#1a1820"
-            android:padding="16dp">
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text=""
+                android:textSize="12sp"
+                android:lineSpacingExtra="2dp"
+                android:textColor="#98929F" />
 
             <TextView
                 android:id="@+id/total_days"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Giorni fatti in tutto: 0"
-                android:textColor="#ffffff" />
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="Giorni totali: 0"
+                android:textSize="12sp"
+                android:textColor="#6D6878" />
 
-            <TextView
-                android:id="@+id/best_streak"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Streak migliore: 0"
-                android:textColor="#ffffff" />
+                android:layout_marginTop="20dp"
+                android:orientation="vertical"
+                android:background="@drawable/card_bg"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/settings_name"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Nome: Freebuff"
+                        android:textSize="14sp"
+                        android:textColor="#F6F2EE" />
+                    <TextView
+                        android:id="@+id/btn_edit_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/btn_ghost"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="6dp"
+                        android:text="Modifica"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFB43C" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Promemoria"
+                        android:textSize="14sp"
+                        android:textColor="#F6F2EE" />
+                    <Switch
+                        android:id="@+id/switch_reminder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_reminder_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:background="@drawable/btn_ghost"
+                    android:paddingTop="9dp"
+                    android:paddingBottom="9dp"
+                    android:text="Orario: 20:00"
+                    android:textSize="13sp"
+                    android:textColor="#F6F2EE" />
+            </LinearLayout>
         </LinearLayout>
-
-    </LinearLayout>
-</ScrollView>
+    </ScrollView>
+</FrameLayout>
