@@ -23,8 +23,8 @@ import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
-    private val ids = listOf("freebuff", "palestra", "playgames", "push")
-    private val prefixes = mapOf("freebuff" to "fb", "palestra" to "pa", "playgames" to "pg", "push" to "pu")
+    private val ids = listOf("freebuff", "push")
+    private val prefixes = mapOf("freebuff" to "fb", "push" to "pu")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -117,14 +117,8 @@ class MainActivity : AppCompatActivity() {
                     } else {
                         refreshFreebuff()
                     }
-                } else if (id == "push") {
-                    refreshPushup()
                 } else {
-                    StreakStore.markDone(this, id)
-                    AppIconManager.update(this)
-                    renderAll()
-                    WidgetUpdater.updateAllFor(this, id)
-                    WidgetUpdater.updateAllCombined(this)
+                    refreshPushup()
                 }
             }
             val editBtn = findViewById<Button>(resources.getIdentifier("${p}_edit", "id", packageName))

@@ -6,17 +6,13 @@ import java.time.LocalDate
 object StreakStore {
     private const val PREFS = "streak"
 
-    val STREAKS = listOf("freebuff", "palestra", "playgames", "push")
+    val STREAKS = listOf("freebuff", "push")
     val DEFAULT_NAMES = mapOf(
         "freebuff" to "Freebuff",
-        "palestra" to "Palestra",
-        "playgames" to "Play Games",
         "push" to "Push"
     )
     val COLORS = mapOf(
         "freebuff" to 0xFFffb43c.toInt(),
-        "palestra" to 0xFF4caf50.toInt(),
-        "playgames" to 0xFF2196f3.toInt(),
         "push" to 0xFFab47bc.toInt()
     )
 
