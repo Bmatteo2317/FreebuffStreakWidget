@@ -13,7 +13,7 @@ object StreakStore {
     )
     val COLORS = mapOf(
         "freebuff" to 0xFFffb43c.toInt(),
-        "push" to 0xFFab47bc.toInt()
+        "push" to 0xFFc084fc.toInt()
     )
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -77,6 +77,17 @@ object StreakStore {
     fun isLost(ctx: Context, id: String): Boolean {
         val last = prefs(ctx).getString("${id}_last_done", "") ?: ""
         return last.isNotEmpty() && last != todayKey() && last != yesterdayKey()
+    }
+
+    fun lastDone(ctx: Context, id: String): String = prefs(ctx).getString("${id}_last_done", "") ?: ""
+
+    fun selectedStreak(ctx: Context): String {
+        val v = prefs(ctx).getString("ui_selected", "freebuff") ?: "freebuff"
+        return if (v in STREAKS) v else "freebuff"
+    }
+
+    fun setSelectedStreak(ctx: Context, id: String) {
+        prefs(ctx).edit().putString("ui_selected", id).apply()
     }
 
     fun record(ctx: Context, id: String): Int = prefs(ctx).getInt("${id}_record", 0)
@@ -200,6 +211,11 @@ object StreakStore {
 
     fun pushupDayCount(ctx: Context): Int = prefs(ctx).getInt("pu_days", 0)
 
+    fun pushupDates(ctx: Context): Set<String> {
+        val raw = prefs(ctx).getString("pu_dates", "") ?: ""
+        return raw.split(",").filter { it.isNotEmpty() }.toSet()
+    }
+
     fun setPushupError(ctx: Context, message: String) {
         prefs(ctx).edit().putString("pu_error", message).apply()
     }
@@ -228,13 +244,15 @@ object StreakStore {
             prev = d
         }
         val todayKey = today.toString()
-        val lastDone = valid.lastOrNull { it <= todayKey } ?: ""
-        val total = valid.count { it <= todayKey }
+        val past = valid.filter { it <= todayKey }
+        val lastDone = past.lastOrNull() ?: ""
+        val total = past.size
         val edit = p.edit()
             .putInt("push_streak", streak)
             .putInt("push_record", maxOf(p.getInt("push_record", 0), best))
             .putInt("push_total", maxOf(p.getInt("push_total", 0), total))
             .putInt("pu_days", total)
+            .putString("pu_dates", past.joinToString(","))
             .putLong("pu_last_sync", System.currentTimeMillis())
         if (todayKey in valid) edit.putString("push_last_done", todayKey)
         else if (lastDone.isNotEmpty()) edit.putString("push_last_done", lastDone)
