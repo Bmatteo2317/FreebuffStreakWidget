@@ -38,9 +38,6 @@ object WidgetUpdater {
     fun updateAllFor(ctx: Context, streakId: String) {
         val manager = AppWidgetManager.getInstance(ctx)
         val provider = when (streakId) {
-            "freebuff" -> com.freebuff.streak.widget.FreebuffWidgetProvider::class.java
-            "palestra" -> com.freebuff.streak.widget.PalestraWidgetProvider::class.java
-            "playgames" -> com.freebuff.streak.widget.PlayGamesWidgetProvider::class.java
             "push" -> com.freebuff.streak.widget.PushWidgetProvider::class.java
             else -> com.freebuff.streak.widget.FreebuffWidgetProvider::class.java
         }
@@ -63,8 +60,8 @@ object WidgetUpdater {
         val views = RemoteViews(ctx.packageName, R.layout.widget_all)
         for ((i, sid) in StreakStore.STREAKS.withIndex()) {
             val num = StreakStore.displayStreak(ctx, sid)
-            val tvId = when (i) { 0 -> R.id.all_num_0; 1 -> R.id.all_num_1; 2 -> R.id.all_num_2; else -> R.id.all_num_3 }
-            val labelId = when (i) { 0 -> R.id.all_label_0; 1 -> R.id.all_label_1; 2 -> R.id.all_label_2; else -> R.id.all_label_3 }
+            val tvId = if (i == 0) R.id.all_num_0 else R.id.all_num_1
+            val labelId = if (i == 0) R.id.all_label_0 else R.id.all_label_1
             views.setTextViewText(tvId, num.toString())
             views.setTextColor(tvId, StreakStore.COLORS[sid] ?: 0xFFFFFFFF.toInt())
             views.setTextViewText(labelId, StreakStore.getName(ctx, sid))

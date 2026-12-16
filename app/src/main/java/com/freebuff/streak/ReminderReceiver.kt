@@ -18,6 +18,7 @@ class ReminderReceiver : BroadcastReceiver() {
             return
         }
         val id = intent.getStringExtra("streak_id") ?: return
+        if (id !in StreakStore.STREAKS) return
         if (StreakStore.displayStreak(context, id) == 0 || StreakStore.statusText(context, id) == "fai oggi") {
             showNotification(context, id)
         }
