@@ -116,4 +116,85 @@ object StreakStore {
             .putInt("${id}_reminder_minute", minute)
             .apply()
     }
+
+    fun freebuffToken(ctx: Context): String = prefs(ctx).getString("fb_token", "") ?: ""
+
+    fun setFreebuffToken(ctx: Context, token: String, email: String) {
+        prefs(ctx).edit()
+            .putString("fb_token", token)
+            .putString("fb_email", email)
+            .putBoolean("fb_pending", false)
+            .putString("fb_pending_fp", "")
+            .putString("fb_pending_hash", "")
+            .putString("fb_pending_expires", "")
+            .apply()
+    }
+
+    fun clearFreebuffToken(ctx: Context) {
+        prefs(ctx).edit().remove("fb_token").apply()
+    }
+
+    fun freebuffEmail(ctx: Context): String = prefs(ctx).getString("fb_email", "") ?: ""
+
+    fun freebuffFingerprint(ctx: Context): String = prefs(ctx).getString("fb_fp", "") ?: ""
+
+    fun setFreebuffFingerprint(ctx: Context, value: String) {
+        prefs(ctx).edit().putString("fb_fp", value).apply()
+    }
+
+    fun freebuffPending(ctx: Context): Boolean = prefs(ctx).getBoolean("fb_pending", false)
+
+    fun setFreebuffPending(ctx: Context, pending: Boolean, fp: String, hash: String, expiresAt: String) {
+        prefs(ctx).edit()
+            .putBoolean("fb_pending", pending)
+            .putString("fb_pending_fp", fp)
+            .putString("fb_pending_hash", hash)
+            .putString("fb_pending_expires", expiresAt)
+            .apply()
+    }
+
+    fun clearFreebuffPending(ctx: Context) {
+        prefs(ctx).edit()
+            .putBoolean("fb_pending", false)
+            .putString("fb_pending_fp", "")
+            .putString("fb_pending_hash", "")
+            .putString("fb_pending_expires", "")
+            .apply()
+    }
+
+    fun freebuffPendingFingerprint(ctx: Context): String = prefs(ctx).getString("fb_pending_fp", "") ?: ""
+
+    fun freebuffPendingHash(ctx: Context): String = prefs(ctx).getString("fb_pending_hash", "") ?: ""
+
+    fun freebuffPendingExpires(ctx: Context): String = prefs(ctx).getString("fb_pending_expires", "") ?: ""
+
+    fun freebuffLastSync(ctx: Context): Long = prefs(ctx).getLong("fb_last_sync", 0L)
+
+    fun freebuffError(ctx: Context): String = prefs(ctx).getString("fb_error", "") ?: ""
+
+    fun setFreebuffError(ctx: Context, message: String) {
+        prefs(ctx).edit().putString("fb_error", message).apply()
+    }
+
+    fun applyFreebuffSync(ctx: Context, streak: Int, todayUsed: Boolean, lastUsageDate: String) {
+        val p = prefs(ctx)
+        val today = todayKey()
+        val prevLast = p.getString("freebuff_last_done", "") ?: ""
+        val lastDone = when {
+            todayUsed -> today
+            lastUsageDate.isNotEmpty() -> lastUsageDate
+            else -> ""
+        }
+        var total = p.getInt("freebuff_total", 0)
+        if (todayUsed && prevLast != today) total += 1
+        total = maxOf(total, streak)
+        val record = maxOf(p.getInt("freebuff_record", 0), streak)
+        val edit = p.edit()
+            .putInt("freebuff_streak", streak)
+            .putInt("freebuff_record", record)
+            .putInt("freebuff_total", total)
+            .putLong("fb_last_sync", System.currentTimeMillis())
+        if (lastDone.isNotEmpty()) edit.putString("freebuff_last_done", lastDone) else edit.remove("freebuff_last_done")
+        edit.apply()
+    }
 }
