@@ -1,11 +1,10 @@
 # Freebuff Streak - widget Android
 
 App Android con widget per la schermata Home.
-Gestisce quattro streak giornaliere: Freebuff, Palestra, Play Games, Push.
+Gestisce due streak giornaliere: Freebuff e Push.
 
 La streak Freebuff viene letta da sola dal tuo account Freebuff (come faceva l'app web).
 La streak Push viene letta da sola dall'app Push-up (i giorni in cui hai fatto almeno una flessione).
-Palestra e Play Games si segnano a mano con "Fatto oggi".
 I dati restano sul telefono.
 
 ## Collegare Freebuff (una volta sola)
@@ -53,25 +52,22 @@ Se la card dice "Nessun allenamento online", apri l'app Push-up, tocca "Salva" d
 
 1. Apri l'app.
 2. Collega Freebuff (una volta sola) e controlla la card Push (vedi sopra).
-3. Per Palestra e Play Games tocca "Fatto oggi".
-4. Tieni premuto sulla schermata Home → Widget → scegli uno dei widget:
+3. Tieni premuto sulla schermata Home → Widget → scegli uno dei widget:
    - Freebuff Streak
-   - Palestra Streak
-   - Play Games Streak
    - Push Streak
-   - Tutte le streak (Freebuff, Palestra, Play Games, Push in una riga)
-5. Trascina il widget sulla schermata Home.
-6. Tocca il widget per aprire l'app.
+   - Tutte le streak (Freebuff e Push in una riga)
+4. Trascina il widget sulla schermata Home.
+5. Tocca il widget per aprire l'app.
 
 ## Icona dell'app
 
 L'icona cambia in base alla giornata:
 
-- Icona normale (fiore arancione su fondo scuro): oggi non hai ancora segnato nessuna streak.
-- Icona "fatta" (spunta bianca su cerchio verde): oggi hai segnato almeno una streak.
+- Icona normale (fiore arancione su fondo scuro): oggi non hai ancora una streak.
+- Icona "fatta" (spunta bianca su cerchio verde): oggi hai almeno una streak.
 
-Quando segni "Fatto oggi" o arriva una streak automatica, l'icona diventa quella "fatta".
-Il giorno dopo torna normale se non segni nessuna streak.
+Quando arriva una streak automatica (Freebuff o Push), l'icona diventa quella "fatta".
+Il giorno dopo torna normale se nessuna streak è attiva.
 Il cambio icona passa dal launcher del telefono: può servire qualche secondo.
 
 ## Promemoria
@@ -82,8 +78,8 @@ Il permesso delle notifiche viene chiesto solo quando accendi il primo interrutt
 
 ## Come funziona la streak
 
-- Tocca "Fatto oggi" una volta al giorno.
-- Se ieri era fatto, la streak sale di 1.
+- La streak conta i giorni di fila.
+- Se ieri era fatto, la streak resta attiva finché non fai oggi.
 - Se passa più di un giorno, la streak torna a 0 ("streak persa, riparti oggi").
 - Il widget mostra il numero se l'ultimo giorno è oggi o ieri (con "fai oggi"), altrimenti 0.
 - Puoi cambiare il nome di una streak con "Modifica".
@@ -92,7 +88,6 @@ Il permesso delle notifiche viene chiesto solo quando accendi il primo interrutt
 ## Limiti
 
 - Android aggiorna i widget, la streak Freebuff e la streak Push al massimo ogni 15 minuti.
-- Palestra e Play Games non hanno un servizio esterno: restano manuali.
 - Se non apri mai l'app Push-up, gli allenamenti restano solo nel browser del telefono e la card Push non li vede.
-- Senza internet la streak Freebuff mostra l'ultimo dato letto.
+- Senza internet la streak Freebuff e la streak Push mostrano l'ultimo dato letto.
 - L'app non è su Google Play: va installata dall'APK.
