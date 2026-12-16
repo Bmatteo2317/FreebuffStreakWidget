@@ -289,6 +289,95 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#1a1820"
+            android:padding="16dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/pu_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Push"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#ab47bc" />
+                <Button
+                    android:id="@+id/pu_edit"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Modifica"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/pu_number"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0"
+                android:textSize="64sp"
+                android:textStyle="bold"
+                android:textColor="#ab47bc"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/pu_record"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Record: 0"
+                android:textSize="14sp"
+                android:textColor="#98929f" />
+
+            <TextView
+                android:id="@+id/pu_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="14sp"
+                android:textColor="#ff6b6b"
+                android:layout_marginTop="4dp" />
+
+            <Button
+                android:id="@+id/pu_done"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Fatto oggi"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="8dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Promemoria"
+                    android:textColor="#ffffff" />
+                <Switch
+                    android:id="@+id/pu_switch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+            <Button
+                android:id="@+id/pu_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Orario: 20:00"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:background="#1a1820"
             android:padding="16dp">
